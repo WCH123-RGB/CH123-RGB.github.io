@@ -12,7 +12,7 @@
             font-family: "微软雅黑", sans-serif;
         }
         body {
-            background: url("images/IMG_7277.JPG");
+            background: url("images/IMG_7277.jpg");
             min-height: 100vh;
             padding: 20px;
             background-attachment: fixed;
@@ -23,59 +23,37 @@
             overflow-x: hidden;
         }
 
-        /* 导航栏 - 电脑+手机全适配版 */
-nav {
-    text-align: center;
-    margin-bottom: 40px;
-    padding: 15px;
-    /* 核心修复：弹性布局+自动换行，小屏幕自动排成多行 */
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    /* 统一按钮间距，避免挤压错位 */
-    gap: 10px;
-}
+        /* 导航栏 手机/电脑全适配 */
+        nav {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #4477aa;
+            font-size: 17px;
+            font-weight: 500;
+            transition: 0.3s;
+            border: 2px solid #ffc8dd;
+            padding: 8px 18px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.5);
+            white-space: nowrap;
+            min-width: 80px;
+            text-align: center;
+        }
+        nav a:hover {
+            color: #ff6b9d;
+            transform: scale(1.05);
+            border-color: #3a7bd5;
+            background: rgba(255,230,240,0.7);
+        }
 
-nav a {
-    text-decoration: none;
-    color: #4477aa;
-    font-size: 17px;
-    font-weight: 500;
-    transition: 0.3s;
-    /* 保留原可爱边框样式 */
-    border: 2px solid #ffc8dd;
-    padding: 8px 18px;
-    border-radius: 30px;
-    background: rgba(255,255,255,0.5);
-    /* 强制文字不换行，解决“纪念日”拆成两行的问题 */
-    white-space: nowrap;
-    /* 防止按钮被过度挤压 */
-    min-width: 80px;
-    text-align: center;
-}
-
-nav a:hover {
-    color: #ff6b9d;
-    transform: scale(1.05);
-    border-color: #3a7bd5;
-    background: rgba(255,230,240,0.7);
-}
-
-/* ========== 手机端专属优化（解决你截图里的问题） ========== */
-@media (max-width: 768px) {
-    nav {
-        /* 手机端缩小间距，更紧凑 */
-        gap: 8px;
-        margin-bottom: 25px;
-        padding: 10px;
-    }
-    nav a {
-        /* 手机端缩小按钮尺寸，避免拥挤 */
-        font-size: 14px;
-        padding: 6px 14px;
-        min-width: 70px;
-    }
-}
         .heart {
             color: #ff5e8c;
             font-size: 22px;
@@ -101,11 +79,13 @@ nav a:hover {
             margin-bottom: 30px;
         }
 
-        /* 整体内容左右布局 */
+        /* 核心修复：左右布局的响应式设置 */
         .main-content {
             display: flex;
             gap: 30px;
             align-items: flex-start;
+            /* 电脑端默认左右布局 */
+            flex-direction: row;
         }
 
         /* 左侧生日 淡粉色玻璃质感容器 */
@@ -113,7 +93,6 @@ nav a:hover {
             flex-shrink: 0;
             padding: 20px;
             width: 220px;
-            /* 玻璃质感样式 */
             background: rgba(255, 210, 225, 0.45);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
@@ -138,6 +117,7 @@ nav a:hover {
         /* 右侧天数区域 */
         .day-wrap {
             flex: 1;
+            width: 100%;
         }
         .day-item {
             background: #e6f3ff;
@@ -150,6 +130,8 @@ nav a:hover {
             font-size: 16px;
             color: #446699;
             line-height: 1.7;
+            /* 强制文字正常换行，避免竖排 */
+            word-break: normal;
         }
         .day-text span {
             color: #ff6b9d;
@@ -181,6 +163,43 @@ nav a:hover {
             background: #fff9fc;
             line-height: 1.8;
             resize: vertical;
+        }
+
+        /* ========== 手机端专属修复 ========== */
+        @media (max-width: 768px) {
+            /* 导航栏适配 */
+            nav {
+                gap: 8px;
+                margin-bottom: 25px;
+                padding: 10px;
+            }
+            nav a {
+                font-size: 14px;
+                padding: 6px 14px;
+                min-width: 70px;
+            }
+
+            /* 核心修复：手机端改为上下布局 */
+            .main-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            /* 生日区宽度100%，不再固定宽度 */
+            .birth-left {
+                width: 100%;
+            }
+
+            /* 页面内边距缩小，更适配手机 */
+            .box {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 22px;
+            }
+            body {
+                padding: 10px;
+            }
         }
     </style>
 </head>
@@ -265,15 +284,3 @@ nav a:hover {
     </script>
 </body>
 </html>
-/* 全局手机端适配 */
-@media (max-width: 768px) {
-    .box {
-        padding: 20px !important;
-    }
-    h1 {
-        font-size: 22px !important;
-    }
-    body {
-        padding: 10px !important;
-    }
-}
