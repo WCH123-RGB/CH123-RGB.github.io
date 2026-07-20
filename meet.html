@@ -21,29 +21,36 @@
         body {
             background: url("images/love.jpg");
             min-height: 100vh;
-            padding: 20px;
+            padding: 10px; /* 手机端优化内边距 */
             background-attachment: fixed;
             background-size: cover;
             background-position: center;
             background-color: rgba(255, 220, 230, 0.3);
             background-blend-mode: soft-light;
         }
+
+        /* 导航栏 - 电脑+手机完美适配 */
         nav {
             text-align: center;
-            margin-bottom: 40px;
-            padding: 15px;
+            margin-bottom: 30px;
+            padding: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px; /* 按钮均匀间距，自动换行 */
         }
         nav a {
             text-decoration: none;
             color: #4477aa;
-            font-size: 17px;
-            margin: 0 12px;
+            font-size: 16px;
             font-weight: 500;
             transition: 0.3s;
             border: 2px solid #ffc8dd;
-            padding: 8px 18px;
+            padding: 7px 16px;
             border-radius: 30px;
             background: rgba(255,255,255,0.5);
+            white-space: nowrap; /* 文字不拆分 */
+            text-align: center;
         }
         nav a:hover {
             color: #ff6b9d;
@@ -51,6 +58,19 @@
             border-color: #3a7bd5;
             background: rgba(255,230,240,0.7);
         }
+
+        /* 手机端导航栏专属优化 */
+        @media (max-width: 768px) {
+            nav a {
+                font-size: 13px;
+                padding: 5px 12px;
+            }
+            nav {
+                gap: 6px;
+                margin-bottom: 20px;
+            }
+        }
+
         .heart {
             color: #ff5e8c;
             font-size: 22px;
@@ -60,28 +80,30 @@
             margin: 0 auto;
             background: rgba(255,255,255,0.85);
             border-radius: 20px;
-            padding: 35px;
+            padding: 25px 20px; /* 手机端优化内边距 */
             box-shadow: 0 5px 20px #c9dfff;
         }
         h1 {
             text-align: center;
             color: #3a7bd5;
             margin-bottom: 15px;
+            font-size: 24px; /* 手机端优化字体 */
         }
         .name-text {
             text-align: center;
-            font-size: 18px;
+            font-size: 16px;
             color: #ff7597;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
         .edit-area {
-            margin: 25px 0;
+            margin: 20px 0;
         }
         .edit-area h3 {
             color: #ff6b9d;
             margin-bottom: 12px;
             padding-left: 10px;
             border-left: 4px solid #3a7bd5;
+            font-size: 16px;
         }
         .story-input {
             width: 100%;
@@ -96,8 +118,8 @@
             resize: vertical;
         }
         .girl-talk {
-            margin-top: 40px;
-            padding: 25px;
+            margin-top: 30px;
+            padding: 20px;
             background: #e6f3ff;
             border-radius: 15px;
             border: 2px dashed #ffb3c6;
@@ -105,7 +127,8 @@
         .girl-talk h3 {
             color: #d85a80;
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
+            font-size: 16px;
         }
         textarea {
             width: 100%;
@@ -122,7 +145,20 @@
             text-align: center;
             margin-top: 10px;
             color: #777;
-            font-size: 14px;
+            font-size: 13px;
+        }
+
+        /* 全局手机端适配 */
+        @media (max-width: 768px) {
+            .box {
+                padding: 20px 15px;
+            }
+            h1 {
+                font-size: 22px;
+            }
+            .edit-area h3, .girl-talk h3 {
+                font-size: 15px;
+            }
         }
     </style>
 </head>
