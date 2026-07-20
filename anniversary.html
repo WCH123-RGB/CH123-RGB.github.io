@@ -4,13 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>恋爱纪念日 | 周意杰❤刘玉彤</title>
-    <!-- 云端数据库引入 -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const supabaseUrl = "https://aapaipmolrnsxdsuuglt.supabase.co";
-        const supabaseKey = "sb_publishable_da6FFNvpBS9DGHffnr-Umg_Fn1Q86o7";
-        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
-    </script>
     <style>
         * {
             margin: 0;
@@ -92,6 +85,7 @@
             flex-shrink: 0;
             padding: 20px;
             width: 220px;
+            /* 玻璃质感样式 */
             background: rgba(255, 210, 225, 0.45);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
@@ -240,32 +234,6 @@
             }, delay);
         }
         refreshEveryDay();
-
-        // ========== 云端文本保存 双人互通 ==========
-        const textArea = document.getElementById("dailyText");
-        let noteId = null;
-
-        // 页面加载读取云端记录
-        window.addEventListener("load",async function(){
-            let {data} = await supabase.from("love_daily").select("*").limit(1);
-            if(data.length > 0){
-                noteId = data[0].id;
-                textArea.value = data[0].content;
-            }
-        })
-
-        // 输入实时自动保存到云端
-        textArea.addEventListener("input",async function(){
-            let content = this.value;
-            if(noteId){
-                // 已有记录 → 更新
-                await supabase.from("love_daily").update({content:content}).eq("id",noteId);
-            }else{
-                // 无记录 → 新增
-                let {data} = await supabase.from("love_daily").insert([{content:content}]);
-                noteId = data[0].id;
-            }
-        })
     </script>
 </body>
 </html>
