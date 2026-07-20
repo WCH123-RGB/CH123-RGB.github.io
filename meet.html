@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>相遇故事 | 恋爱日记</title>
+    <!-- 引入云端数据库 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const supabaseUrl = "https://aapaipmolrnsxdsuuglt.supabase.co";
+        const supabaseKey = "sb_publishable_da6FFNvpBS9DGHffnr-Umg_Fn1Q86o7";
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background: url("images/love.jpg");
+            min-height: 100vh;
+            padding: 20px;
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            background-color: rgba(255, 220, 230, 0.3);
+            background-blend-mode: soft-light;
+        }
+        nav {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 15px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #4477aa;
+            font-size: 17px;
+            margin: 0 12px;
+            font-weight: 500;
+            transition: 0.3s;
+            border: 2px solid #ffc8dd;
+            padding: 8px 18px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.5);
+        }
+        nav a:hover {
+            color: #ff6b9d;
+            transform: scale(1.05);
+            border-color: #3a7bd5;
+            background: rgba(255,230,240,0.7);
+        }
+        .heart {
+            color: #ff5e8c;
+            font-size: 22px;
+        }
+        .box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.85);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 5px 20px #c9dfff;
+        }
+        h1 {
+            text-align: center;
+            color: #3a7bd5;
+            margin-bottom: 15px;
+        }
+        .name-text {
+            text-align: center;
+            font-size: 18px;
+            color: #ff7597;
+            margin-bottom: 30px;
+        }
+        .edit-area {
+            margin: 25px 0;
+        }
+        .edit-area h3 {
+            color: #ff6b9d;
+            margin-bottom: 12px;
+            padding-left: 10px;
+            border-left: 4px solid #3a7bd5;
+        }
+        .story-input {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 1px solid #ffd0e0;
+            border-radius: 12px;
+            outline: none;
+            font-size: 15px;
+            background: #fff9fc;
+            line-height: 1.8;
+            resize: vertical;
+        }
+        .girl-talk {
+            margin-top: 40px;
+            padding: 25px;
+            background: #e6f3ff;
+            border-radius: 15px;
+            border: 2px dashed #ffb3c6;
+        }
+        .girl-talk h3 {
+            color: #d85a80;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 160px;
+            padding: 15px;
+            border: 1px solid #ffc0d0;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+            background: #fff9fc;
+            resize: none;
+        }
+        .tip {
+            text-align: center;
+            margin-top: 10px;
+            color: #777;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">首页</a>
+        <a href="meet.html">相遇故事</a>
+        <a href="anniversary.html">纪念日</a>
+        <a href="photos.html">照片墙</a>
+    </nav>
+
+    <div class="box">
+        <h1>💖 我们的相遇旅程 💖</h1>
+        <p class="name-text">周意杰 & 刘玉彤 <span class="heart">❤</span> 双向奔赴的爱意</p>
+
+        <div class="edit-area">
+            <h3>✨ 2025.12.01 初次遇见</h3>
+            <textarea id="meetText" class="story-input" placeholder="在这里写下第一次相遇的场景、心情、初见时的心动瞬间。"></textarea>
+        </div>
+
+        <div class="edit-area">
+            <h3>💞 2026.01.01 正式相恋</h3>
+            <textarea id="loveStoryText" class="story-input" placeholder="记录确定关系那天的甜蜜、告白瞬间、彼此的心意。"></textarea>
+        </div>
+
+        <div class="girl-talk">
+            <h3>💌 彤彤专属心事小天地</h3>
+            <textarea id="girlMsg" placeholder="亲爱的刘玉彤，在这里写下你的心情、小感想、暖心小事、悄悄话还有专属你的恋爱小故事吧，所有心里话都可以留在这里~"></textarea>
+            <p class="tip">只属于我们两个人的温柔留言板</p>
+        </div>
+    </div>
+
+<script>
+    let storyDataId = null;
+    const meetText = document.getElementById('meetText');
+    const loveStoryText = document.getElementById('loveStoryText');
+    const girlMsg = document.getElementById('girlMsg');
+
+    // 页面加载自动读取云端全部内容
+    window.onload = async function(){
+        const {data} = await supabase.from("love_story").select("*").limit(1);
+        if(data.length > 0){
+            storyDataId = data[0].id;
+            meetText.value = data[0].meet_text || "";
+            loveStoryText.value = data[0].love_text || "";
+            girlMsg.value = data[0].girl_text || "";
+        }
+    }
+
+    // 初次遇见 实时保存
+    meetText.addEventListener('input',async function(){
+        await saveAllStory();
+    })
+    // 相恋故事 实时保存
+    loveStoryText.addEventListener('input',async function(){
+        await saveAllStory();
+    })
+    // 女友专属留言 实时保存
+    girlMsg.addEventListener('input',async function(){
+        await saveAllStory();
+    })
+
+    // 统一保存函数
+    async function saveAllStory(){
+        let obj = {
+            meet_text: meetText.value,
+            love_text: loveStoryText.value,
+            girl_text: girlMsg.value
+        }
+        if(storyDataId){
+            await supabase.from("love_story").update(obj).eq("id",storyDataId);
+        }else{
+            let {data} = await supabase.from("love_story").insert([obj]);
+            storyDataId = data[0].id;
+        }
+    }
+</script>
+</body>
+</html>

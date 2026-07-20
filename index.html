@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱意首页 | 周意杰&刘玉彤</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            /* 统一和相遇页一样的情侣背景图 */
+            background: url("images/love.jpg");
+            min-height: 100vh;
+            padding: 20px;
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            background-color: rgba(255, 220, 230, 0.3);
+            background-blend-mode: soft-light;
+            overflow-x: hidden;
+        }
+
+        /* ========== 导航栏 和meet页面完全同款样式 ========== */
+        nav {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 15px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #4477aa;
+            font-size: 17px;
+            margin: 0 12px;
+            font-weight: 500;
+            transition: 0.3s;
+            border: 2px solid #ffc8dd;
+            padding: 8px 18px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.5);
+        }
+        nav a:hover {
+            color: #ff6b9d;
+            transform: scale(1.05);
+            border-color: #3a7bd5;
+            background: rgba(255,230,240,0.7);
+        }
+
+        .heart {
+            color: #ff5e8c;
+            font-size: 22px;
+        }
+        .main-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.85);
+            border-radius: 20px;
+            padding: 50px 35px;
+            box-shadow: 0 5px 20px #c9dfff;
+            text-align: center;
+        }
+        .love-title {
+            font-size: 32px;
+            color: #3a7bd5;
+            margin-bottom: 20px;
+        }
+        .couple-name {
+            font-size: 20px;
+            color: #ff7597;
+            margin: 25px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        /* 人名悬浮动画容器 */
+        .boy-name,.girl-name {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .boy-name:hover{
+            color:#3a7bd5;
+            transform: translateY(-3px);
+        }
+        .girl-name:hover{
+            color:#ff6b9d;
+            transform: translateY(-3px);
+        }
+        /* 男生悬浮：牵绳遛小狗动画 */
+        .boy-name:hover::after{
+            content:"🧍‍♂️➡️🐶";
+            position:absolute;
+            top:-35px;
+            left:50%;
+            transform:translateX(-50%);
+            animation: walkDog 0.9s infinite alternate ease-in-out;
+            white-space: nowrap;
+        }
+        /* 女生悬浮：乖巧小狗坐下 */
+        .girl-name:hover::after{
+            content:"🐕";
+            position:absolute;
+            top:-35px;
+            left:50%;
+            transform:translateX(-50%);
+            animation: sitAnim 0.8s infinite alternate;
+        }
+        /* 遛狗左右走动动画 */
+        @keyframes walkDog{
+            0%{transform:translateX(-50%) translateX(-10px);}
+            100%{transform:translateX(-50%) translateX(10px);}
+        }
+        @keyframes sitAnim{
+            0%{transform:translateX(-50%) scale(1);}
+            100%{transform:translateX(-50%) scale(1.1);}
+        }
+        .time-info {
+            margin: 35px 0;
+            line-height: 2;
+            font-size: 16px;
+            color: #5588cc;
+        }
+        .slogan {
+            margin-top: 40px;
+            padding: 20px;
+            background: #f9f2f8;
+            border-radius: 15px;
+            color: #444;
+            font-size: 17px;
+        }
+
+        /* ========== 爱心雨飘落样式 近大远小 ========== */
+        .rain-heart{
+            position: fixed;
+            color: #ff7597;
+            opacity: 0.7;
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">首页</a>
+        <a href="meet.html">相遇故事</a>
+        <a href="anniversary.html">纪念日</a>
+        <a href="photos.html">照片墙</a>
+    </nav>
+
+    <div class="main-box">
+        <h2 class="love-title">💞 专属二人恋爱小天地 💞</h2>
+        <p class="couple-name">
+            <span class="boy-name">周意杰</span>
+            <span class="heart">❤</span>
+            <span class="girl-name">刘玉彤</span>
+        </p>
+        <div class="time-info">
+            <p>初识相遇：2025年12月01日</p>
+            <p>确定相恋：2026年01月01日</p>
+        </div>
+        <div class="slogan">
+            世间万般美好，都不及你眉眼温柔<br>
+            从此烟火人间，朝夕皆是欢喜
+        </div>
+    </div>
+
+    <!-- 爱心雨JS动画 近大远小自然飘落 -->
+    <script>
+        // 创建爱心
+        function createHeartRain(){
+            const heart = document.createElement('div');
+            heart.classList.add('rain-heart');
+            heart.innerHTML = '❤';
+            // 随机大小 实现近大远小
+            let size = Math.random() * 25 + 8;
+            heart.style.fontSize = size + 'px';
+            // 随机位置
+            heart.style.left = Math.random() * 100 + 'vw';
+            // 随机下落速度
+            let dura = Math.random() * 6 + 4;
+            heart.style.animation = `fall ${dura}s linear infinite`;
+            document.body.appendChild(heart);
+            // 自动删除
+            setTimeout(()=>{
+                heart.remove();
+            },dura*1000);
+        }
+        // 下落动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall{
+                0%{
+                    transform: translateY(-10vh) rotate(0deg);
+                    opacity:0;
+                }
+                10%{opacity:0.8;}
+                90%{opacity:0.6;}
+                100%{
+                    transform: translateY(110vh) rotate(360deg);
+                    opacity:0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        // 定时生成爱心
+        setInterval(createHeartRain,250);
+    </script>
+</body>
+</html>

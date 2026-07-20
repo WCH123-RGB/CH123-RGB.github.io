@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>恋爱纪念日 | 周意杰❤刘玉彤</title>
+    <!-- 云端数据库引入 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const supabaseUrl = "https://aapaipmolrnsxdsuuglt.supabase.co";
+        const supabaseKey = "sb_publishable_da6FFNvpBS9DGHffnr-Umg_Fn1Q86o7";
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background: url("images/IMG_7277.jpg");
+            min-height: 100vh;
+            padding: 20px;
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: right center;
+            background-color: rgba(255, 220, 230, 0.3);
+            background-blend-mode: soft-light;
+            overflow-x: hidden;
+        }
+
+        /* 导航栏统一样式 */
+        nav {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 15px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #4477aa;
+            font-size: 17px;
+            margin: 0 12px;
+            font-weight: 500;
+            transition: 0.3s;
+            border: 2px solid #ffc8dd;
+            padding: 8px 18px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.5);
+        }
+        nav a:hover {
+            color: #ff6b9d;
+            transform: scale(1.05);
+            border-color: #3a7bd5;
+            background: rgba(255,230,240,0.7);
+        }
+
+        .heart {
+            color: #ff5e8c;
+            font-size: 22px;
+        }
+        .box {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.85);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 5px 20px #c9dfff;
+        }
+        h1 {
+            text-align: center;
+            color: #3a7bd5;
+            margin-bottom: 15px;
+            font-size: 26px;
+        }
+        .name-text {
+            text-align: center;
+            font-size: 18px;
+            color: #ff7597;
+            margin-bottom: 30px;
+        }
+
+        /* 整体内容左右布局 */
+        .main-content {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        /* 左侧生日 淡粉色玻璃质感容器 */
+        .birth-left {
+            flex-shrink: 0;
+            padding: 20px;
+            width: 220px;
+            background: rgba(255, 210, 225, 0.45);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 2px 12px rgba(255, 150, 180, 0.25);
+        }
+        .birth-left h3 {
+            text-align: center;
+            color: #c84e76;
+            margin-bottom: 18px;
+            font-size: 16px;
+        }
+        .birth-item {
+            font-size: 15px;
+            color: #5588cc;
+            padding: 10px 0;
+            text-align: center;
+            border-bottom: 1px dashed rgba(255,180,200,0.5);
+        }
+
+        /* 右侧天数区域 */
+        .day-wrap {
+            flex: 1;
+        }
+        .day-item {
+            background: #e6f3ff;
+            padding: 18px 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ffc8dd;
+        }
+        .day-text {
+            font-size: 16px;
+            color: #446699;
+            line-height: 1.7;
+        }
+        .day-text span {
+            color: #ff6b9d;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* 恋爱日常记录区 */
+        .daily-box {
+            margin-top: 35px;
+            padding: 25px;
+            background: #e6f3ff;
+            border-radius: 15px;
+            border: 2px dashed #ffb3c6;
+        }
+        .daily-box h3 {
+            color: #d85a80;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        #dailyText {
+            width: 100%;
+            min-height: 180px;
+            padding: 15px;
+            border: 1px solid #ffc0d0;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+            background: #fff9fc;
+            line-height: 1.8;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">首页</a>
+        <a href="meet.html">相遇故事</a>
+        <a href="anniversary.html">纪念日</a>
+        <a href="photos.html">照片墙</a>
+    </nav>
+
+    <div class="box">
+        <h1>💝 专属恋爱纪念日 💝</h1>
+        <p class="name-text">周意杰 <span class="heart">❤</span> 刘玉彤</p>
+
+        <div class="main-content">
+            <!-- 左侧：玻璃质感生日区域 -->
+            <div class="birth-left">
+                <h3>🎂 专属生辰</h3>
+                <div class="birth-item">周意杰 · 4月30日</div>
+                <div class="birth-item">刘玉彤 · 9月10日</div>
+            </div>
+
+            <!-- 右侧：相识相恋天数 -->
+            <div class="day-wrap">
+                <div class="day-item">
+                    <p class="day-text" id="meetShow"></p>
+                </div>
+                <div class="day-item">
+                    <p class="day-text" id="loveShow"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 恋爱日常记录区域 -->
+        <div class="daily-box">
+            <h3>📝 恋爱日常小记</h3>
+            <textarea id="dailyText" placeholder="在这里记录甜甜的日常、约会趣事、暖心瞬间、心里话等等，留住每一份美好~"></textarea>
+        </div>
+    </div>
+
+    <script>
+        // 固定时间节点
+        const meetDate = new Date('2025-12-01'); // 相识日
+        const loveDate = new Date('2026-01-01'); // 相恋日
+
+        // 计算天数
+        function countDay(startTime) {
+            const now = new Date();
+            const diffTime = now - startTime;
+            return Math.floor(diffTime / (1000 * 60 * 60 * 24));
+        }
+
+        // 格式化日期 YYYY年MM月DD日
+        function formatDate(date) {
+            let y = date.getFullYear();
+            let m = String(date.getMonth() + 1).padStart(2,'0');
+            let d = String(date.getDate()).padStart(2,'0');
+            return `${y}年${m}月${d}日`;
+        }
+
+        // 渲染指定格式文案
+        function renderDay() {
+            let meetStr = `自${formatDate(meetDate)}相识相遇，至今已携手<span>${countDay(meetDate)}</span>天`;
+            let loveStr = `自${formatDate(loveDate)}确定相恋，至今已相伴<span>${countDay(loveDate)}</span>天`;
+            document.getElementById('meetShow').innerHTML = meetStr;
+            document.getElementById('loveShow').innerHTML = loveStr;
+        }
+        renderDay();
+
+        // 每日凌晨0点自动更新天数
+        function refreshEveryDay() {
+            const now = new Date();
+            const nextDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+            const delay = nextDay - now;
+            setTimeout(() => {
+                renderDay();
+                refreshEveryDay();
+            }, delay);
+        }
+        refreshEveryDay();
+
+        // ========== 云端文本保存 双人互通 ==========
+        const textArea = document.getElementById("dailyText");
+        let noteId = null;
+
+        // 页面加载读取云端记录
+        window.addEventListener("load",async function(){
+            let {data} = await supabase.from("love_daily").select("*").limit(1);
+            if(data.length > 0){
+                noteId = data[0].id;
+                textArea.value = data[0].content;
+            }
+        })
+
+        // 输入实时自动保存到云端
+        textArea.addEventListener("input",async function(){
+            let content = this.value;
+            if(noteId){
+                // 已有记录 → 更新
+                await supabase.from("love_daily").update({content:content}).eq("id",noteId);
+            }else{
+                // 无记录 → 新增
+                let {data} = await supabase.from("love_daily").insert([{content:content}]);
+                noteId = data[0].id;
+            }
+        })
+    </script>
+</body>
+</html>

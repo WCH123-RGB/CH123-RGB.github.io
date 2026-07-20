@@ -1,0 +1,63 @@
+/* 1. 全局通用样式：所有页面都生效 */
+body {
+    background-color: #fff0f5; /* 淡粉色背景，超温柔 */
+    font-family: "微软雅黑", "苹方", sans-serif; /* 统一字体，避免乱码 */
+    margin: 0; /* 去掉页面默认的空白边距 */
+    padding: 20px; /* 给页面内容加内边距，不会贴边 */
+    line-height: 1.6; /* 文字行高，看着更舒服 */
+}
+
+/* 2. 标题样式：所有h1、h2标题都生效 */
+h1, h2 {
+    color: #ff69b4; /* 深粉色标题 */
+    text-align: center; /* 标题居中 */
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+/* 3. 导航链接样式：所有跳转链接都生效 */
+nav {
+    text-align: center; /* 导航栏居中 */
+    margin-bottom: 30px;
+}
+nav a {
+    color: #ff69b4; /* 链接文字粉色 */
+    text-decoration: none; /* 去掉链接默认的下划线 */
+    margin: 0 15px; /* 链接之间加间距 */
+    font-size: 18px;
+}
+nav a:hover {
+    color: #ff1493; /* 鼠标放到链接上时，变成更深的粉色 */
+    text-decoration: underline; /* 鼠标放上去加下划线，更明显 */
+}
+
+/* 4. 照片样式：给所有图片加温柔效果 */
+img {
+    border-radius: 10px; /* 图片圆角，不生硬 */
+    box-shadow: 0 2px 10px rgba(255, 105, 180, 0.2); /* 淡淡的粉色阴影 */
+    max-width: 100%; /* 图片不会超出页面宽度，适配手机 */
+    display: block; /* 让图片居中 */
+    margin: 20px auto;
+}
+
+/* 5. 按钮样式：给页面里的按钮加风格 */
+button {
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px; /* 圆角按钮 */
+    cursor: pointer; /* 鼠标放上去变成小手 */
+    font-size: 16px;
+}
+button:hover {
+    background-color: #ff1493; /* 鼠标放上去按钮变深粉 */
+}
+
+/* 6. 段落文字样式 */
+p {
+    color: #333; /* 正文文字深灰色，不刺眼 */
+    max-width: 800px; /* 文字不会太宽，看着不累 */
+    margin: 0 auto 20px; /* 文字块居中 */
+    text-align: center; /* 正文居中，更有恋爱日记的感觉 */
+}

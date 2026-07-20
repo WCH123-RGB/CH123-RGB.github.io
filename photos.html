@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>甜蜜照片墙 | 周意杰 ❤ 刘玉彤</title>
+    <!-- 引入Supabase云端接口 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // 你的专属配置已填好
+        const supabaseUrl = "https://aapaipmolrnsxdsuuglt.supabase.co";
+        const supabaseKey = "sb_publishable_da6FFNvpBS9DGHffnr-Umg_Fn1Q86o7";
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            /* 正确完整路径 + 后缀 */
+            background: url("images/IMG_0546.jpg");
+            min-height: 100vh;
+            padding: 20px;
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            background-color: rgba(255, 220, 230, 0.3);
+            background-blend-mode: soft-light;
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 与相遇页完全一致 */
+        nav {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 15px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #4477aa;
+            font-size: 17px;
+            margin: 0 12px;
+            font-weight: 500;
+            transition: 0.3s;
+            border: 2px solid #ffc8dd;
+            padding: 8px 18px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.5);
+        }
+        nav a:hover {
+            color: #ff6b9d;
+            transform: scale(1.05);
+            border-color: #3a7bd5;
+            background: rgba(255,230,240,0.7);
+        }
+
+        .heart {
+            color: #ff5e8c;
+            font-size: 22px;
+        }
+        .box {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.85);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 5px 20px #c9dfff;
+        }
+        h1 {
+            text-align: center;
+            color: #3a7bd5;
+            margin-bottom: 15px;
+            font-size: 26px;
+        }
+        .name-text {
+            text-align: center;
+            font-size: 18px;
+            color: #ff7597;
+            margin-bottom: 30px;
+        }
+
+        /* 上传按钮区域 */
+        .upload-area {
+            text-align: center;
+            margin: 30px 0;
+        }
+        #fileInput {
+            display: none;
+        }
+        .upload-btn {
+            padding: 12px 30px;
+            background: linear-gradient(120deg,#3a7bd5,#ff7597);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .upload-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px #ffc8dd;
+        }
+
+        /* 两张一排布局，向下自动排布 */
+        .photo-wrap {
+            width: 100%;
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .photo-item {
+            position: relative;
+            padding: 10px;
+            cursor: move;
+            transition: transform 0.3s;
+            width: 100%;
+        }
+        .photo-item:hover {
+            transform: translateY(-5px);
+        }
+        .photo-item img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .del-btn {
+            position: absolute;
+            top: -8px;
+            right: 10px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #ff6b9d;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* 多款不同浪漫边框样式 */
+        .border1 { border:3px solid #ff7597; border-radius:12px; }
+        .border2 { border:3px dashed #3a7bd5; border-radius:12px; }
+        .border3 { border:3px double #ffb3c6; border-radius:12px; }
+        .border4 { border:4px groove #c9dfff; border-radius:12px; }
+        .border5 { border:3px dotted #ff6b9d; border-radius:12px; }
+        .border6 { outline: 3px solid #3a7bd5; outline-offset:4px; }
+
+        /* 上传时裁剪弹窗（仅上传阶段可用） */
+        .cut-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+        .cut-box {
+            background: #fff;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+        }
+        .cut-img {
+            max-width: 400px;
+            max-height: 400px;
+            margin-bottom: 20px;
+        }
+        .cut-btn {
+            padding: 8px 20px;
+            margin: 0 8px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            background: #3a7bd5;
+            color: #fff;
+        }
+        .close-cut {
+            background: #ff6b9d;
+        }
+
+        /* 爱心雨 */
+        .rain-heart{
+            position: fixed;
+            color: #ff7597;
+            opacity: 0.7;
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">首页</a>
+        <a href="meet.html">相遇故事</a>
+        <a href="anniversary.html">纪念日</a>
+        <a href="photos.html">照片墙</a>
+    </nav>
+
+    <div class="box">
+        <h1>📸 我们的甜蜜相册 📸</h1>
+        <p class="name-text">周意杰 <span class="heart">❤</span> 刘玉彤</p>
+
+        <div class="upload-area">
+            <input type="file" id="fileInput" accept="image/*">
+            <button class="upload-btn" onclick="document.getElementById('fileInput').click()">💖 上传甜蜜合照</button>
+        </div>
+
+        <div class="photo-wrap" id="photoBox"></div>
+    </div>
+
+    <!-- 上传预览弹窗 -->
+    <div class="cut-modal" id="cutModal">
+        <div class="cut-box">
+            <img src="" alt="预览图片" class="cut-img" id="preImg">
+            <div>
+                <button class="cut-btn" onclick="confirmCut()">确认加入云端相册</button>
+                <button class="cut-btn close-cut" onclick="closeCutModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const borderList = ['border1','border2','border3','border4','border5','border6'];
+    let nowImgData = "";
+    let nowFile = null;
+
+    // 页面加载自动读取云端所有照片
+    window.onload = async function(){
+        await loadCloudPhotos();
+        createHeartRain();
+    }
+
+    // 选择图片预览
+    document.getElementById('fileInput').addEventListener('change',function(e){
+        const file = e.target.files[0];
+        if(!file) return;
+        nowFile = file;
+        const reader = new FileReader();
+        reader.onload = function(res){
+            nowImgData = res.target.result;
+            document.getElementById('preImg').src = nowImgData;
+            document.getElementById('cutModal').style.display = 'flex';
+        }
+        reader.readAsDataURL(file);
+        this.value = "";
+    })
+
+    // 确认上传 → 传到云端保存
+    async function confirmCut(){
+        if(!nowFile) return;
+        closeCutModal();
+        let fileName = Date.now() + "_" + nowFile.name;
+        // 1.上传图片到云端存储桶
+        const {data:uploadData,error:uploadErr} = await supabase
+            .storage.from("love-photos").upload(fileName,nowFile);
+        if(uploadErr){
+            alert("照片上传失败！");
+            return;
+        }
+        // 2.获取公开图片链接
+        const imgUrl = supabase.storage.from("love-photos").getPublicUrl(uploadData.path).data.publicUrl;
+        // 3.把链接存入云端数据表
+        await supabase.from("love_photos").insert([{img_url:imgUrl}]);
+        // 4.重新加载相册
+        loadCloudPhotos();
+    }
+
+    // 关闭弹窗
+    function closeCutModal(){
+        document.getElementById('cutModal').style.display = 'none';
+        nowFile = null;
+    }
+
+    // 加载云端所有照片
+    async function loadCloudPhotos(){
+        const photoBox = document.getElementById('photoBox');
+        photoBox.innerHTML = "";
+        const {data} = await supabase.from("love_photos").select("*").order("created_at",{ascending:false});
+        data.forEach(item=>{
+            addPhotoDom(item.img_url);
+        })
+        initDrag();
+    }
+
+    // 渲染单张照片DOM（保留随机边框）
+    function addPhotoDom(imgUrl){
+        const photoBox = document.getElementById('photoBox');
+        const item = document.createElement('div');
+        const ranBorder = borderList[Math.floor(Math.random()*borderList.length)];
+        item.className = `photo-item ${ranBorder}`;
+        item.draggable = true;
+        item.dataset.url = imgUrl;
+        item.innerHTML = `
+            <img src="${imgUrl}" alt="情侣甜蜜照片">
+            <button class="del-btn" onclick="delCloudPhoto(this)">×</button>
+        `
+        photoBox.appendChild(item);
+    }
+
+    // 删除云端照片
+    async function delCloudPhoto(btn){
+        let parent = btn.parentElement;
+        let delUrl = parent.dataset.url;
+        // 数据库删除
+        await supabase.from("love_photos").delete().eq("img_url",delUrl);
+        parent.remove();
+    }
+
+    // 拖拽排序功能（保留不变）
+    function initDrag(){
+        const items = document.querySelectorAll('.photo-item');
+        items.forEach(item=>{
+            item.ondragstart = function(e){
+                e.dataTransfer.setData("dragId",this.innerHTML);
+                this.classList.add("active");
+            }
+            item.ondragover = e=>e.preventDefault();
+            item.ondrop = function(e){
+                e.preventDefault();
+                const dragHtml = e.dataTransfer.getData("dragId");
+                this.innerHTML = dragHtml;
+            }
+            item.ondragend = function(){
+                this.classList.remove("active");
+            }
+        })
+    }
+
+    // 爱心雨动画（原样保留）
+    function createHeartRain(){
+        setInterval(()=>{
+            const heart = document.createElement('div');
+            heart.classList.add('rain-heart');
+            heart.innerHTML = '❤';
+            let size = Math.random() * 25 + 8;
+            heart.style.fontSize = size + 'px';
+            heart.style.left = Math.random() * 100 + 'vw';
+            let dura = Math.random() * 6 + 4;
+            heart.style.animation = `fall ${dura}s linear infinite`;
+            document.body.appendChild(heart);
+            setTimeout(()=>heart.remove(),dura*1000);
+        },250)
+    }
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes fall{
+            0%{transform: translateY(-10vh) rotate(0deg);opacity:0;}
+            10%{opacity:0.8;}
+            90%{opacity:0.6;}
+            100%{transform: translateY(110vh) rotate(360deg);opacity:0;}
+        }
+    `;
+    document.head.appendChild(style);
+</script>
+</body>
+</html>
