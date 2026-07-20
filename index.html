@@ -12,10 +12,9 @@
             font-family: "微软雅黑", sans-serif;
         }
         body {
-            /* 统一和相遇页一样的情侣背景图 */
             background: url("images/love.jpg");
             min-height: 100vh;
-            padding: 20px;
+            padding: 10px;
             background-attachment: fixed;
             background-size: cover;
             background-position: center;
@@ -24,59 +23,49 @@
             overflow-x: hidden;
         }
 
-        /* 导航栏 - 电脑+手机全适配版 */
-nav {
-    text-align: center;
-    margin-bottom: 40px;
-    padding: 15px;
-    /* 核心修复：弹性布局+自动换行，小屏幕自动排成多行 */
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    /* 统一按钮间距，避免挤压错位 */
-    gap: 10px;
-}
+        /* 导航栏 - 电脑+手机完美适配 */
+        nav {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
 
-nav a {
-    text-decoration: none;
-    color: #4477aa;
-    font-size: 17px;
-    font-weight: 500;
-    transition: 0.3s;
-    /* 保留原可爱边框样式 */
-    border: 2px solid #ffc8dd;
-    padding: 8px 18px;
-    border-radius: 30px;
-    background: rgba(255,255,255,0.5);
-    /* 强制文字不换行，解决“纪念日”拆成两行的问题 */
-    white-space: nowrap;
-    /* 防止按钮被过度挤压 */
-    min-width: 80px;
-    text-align: center;
-}
+        nav a {
+            text-decoration: none;
+            color: #4477aa;
+            font-size: 16px;
+            font-weight: 500;
+            transition: 0.3s;
+            border: 2px solid #ffc8dd;
+            padding: 7px 16px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.5);
+            white-space: nowrap;
+            text-align: center;
+        }
 
-nav a:hover {
-    color: #ff6b9d;
-    transform: scale(1.05);
-    border-color: #3a7bd5;
-    background: rgba(255,230,240,0.7);
-}
+        nav a:hover {
+            color: #ff6b9d;
+            transform: scale(1.05);
+            border-color: #3a7bd5;
+            background: rgba(255,230,240,0.7);
+        }
 
-/* ========== 手机端专属优化（解决你截图里的问题） ========== */
-@media (max-width: 768px) {
-    nav {
-        /* 手机端缩小间距，更紧凑 */
-        gap: 8px;
-        margin-bottom: 25px;
-        padding: 10px;
-    }
-    nav a {
-        /* 手机端缩小按钮尺寸，避免拥挤 */
-        font-size: 14px;
-        padding: 6px 14px;
-        min-width: 70px;
-    }
-}
+        /* 手机端导航栏终极优化 */
+        @media (max-width: 768px) {
+            nav a {
+                font-size: 13px;
+                padding: 5px 12px;
+            }
+            nav {
+                gap: 6px;
+                margin-bottom: 20px;
+            }
+        }
 
         .heart {
             color: #ff5e8c;
@@ -87,23 +76,23 @@ nav a:hover {
             margin: 0 auto;
             background: rgba(255,255,255,0.85);
             border-radius: 20px;
-            padding: 50px 35px;
+            padding: 30px 20px;
             box-shadow: 0 5px 20px #c9dfff;
             text-align: center;
         }
         .love-title {
-            font-size: 32px;
+            font-size: 24px;
             color: #3a7bd5;
             margin-bottom: 20px;
         }
         .couple-name {
-            font-size: 20px;
+            font-size: 18px;
             color: #ff7597;
-            margin: 25px 0;
+            margin: 20px 0;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
         /* 人名悬浮动画容器 */
         .boy-name,.girl-name {
@@ -148,21 +137,38 @@ nav a:hover {
             100%{transform:translateX(-50%) scale(1.1);}
         }
         .time-info {
-            margin: 35px 0;
+            margin: 25px 0;
             line-height: 2;
-            font-size: 16px;
+            font-size: 15px;
             color: #5588cc;
         }
         .slogan {
-            margin-top: 40px;
-            padding: 20px;
+            margin-top: 30px;
+            padding: 15px;
             background: #f9f2f8;
             border-radius: 15px;
             color: #444;
-            font-size: 17px;
+            font-size: 16px;
         }
 
-        /* ========== 爱心雨飘落样式 近大远小 ========== */
+        /* 手机端全局适配 */
+        @media (max-width: 768px) {
+            .main-box {
+                padding: 25px 15px;
+            }
+            .love-title {
+                font-size: 20px;
+            }
+            .couple-name {
+                font-size: 16px;
+            }
+            .slogan {
+                font-size: 15px;
+                padding: 12px;
+            }
+        }
+
+        /* 爱心雨飘落样式 */
         .rain-heart{
             position: fixed;
             color: #ff7597;
@@ -197,45 +203,32 @@ nav a:hover {
         </div>
     </div>
 
-    <!-- 爱心雨JS动画 近大远小自然飘落 -->
+    <!-- 爱心雨JS动画 -->
     <script>
-        // 创建爱心
         function createHeartRain(){
             const heart = document.createElement('div');
             heart.classList.add('rain-heart');
             heart.innerHTML = '❤';
-            // 随机大小 实现近大远小
             let size = Math.random() * 25 + 8;
             heart.style.fontSize = size + 'px';
-            // 随机位置
             heart.style.left = Math.random() * 100 + 'vw';
-            // 随机下落速度
             let dura = Math.random() * 6 + 4;
             heart.style.animation = `fall ${dura}s linear infinite`;
             document.body.appendChild(heart);
-            // 自动删除
             setTimeout(()=>{
                 heart.remove();
             },dura*1000);
         }
-        // 下落动画
         const style = document.createElement('style');
         style.textContent = `
             @keyframes fall{
-                0%{
-                    transform: translateY(-10vh) rotate(0deg);
-                    opacity:0;
-                }
+                0%{transform: translateY(-10vh) rotate(0deg);opacity:0;}
                 10%{opacity:0.8;}
                 90%{opacity:0.6;}
-                100%{
-                    transform: translateY(110vh) rotate(360deg);
-                    opacity:0;
-                }
+                100%{transform: translateY(110vh) rotate(360deg);opacity:0;}
             }
         `;
         document.head.appendChild(style);
-        // 定时生成爱心
         setInterval(createHeartRain,250);
     </script>
 </body>
